@@ -1,0 +1,129 @@
+@import '../../../../assets/styles/mixins.scss';
+@import '../../../../assets/styles/variables.scss';
+
+.hero {
+ @include glass-card;
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  min-height: 80vh;
+  margin: 6rem auto;
+  padding: 2rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  perspective: 1500px; /* deeper perspective for more 3D depth */
+  background: linear-gradient(135deg, #1e3c72, #020914);
+  
+
+  /* Background parallax layers */
+  .backgroundLayer1, .backgroundLayer2 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 120%;
+    height: 120%;
+    border-radius: 20px;
+    pointer-events: none;
+  }
+
+  .backgroundLayer1 {
+    background: radial-gradient(circle at top left, rgba(255,255,255,0.05), transparent);
+    transform: translateZ(-50px) scale(1.1);
+  }
+
+  .backgroundLayer2 {
+    background: radial-gradient(circle at bottom right, rgba(0,0,0,0.05), transparent);
+    transform: translateZ(-100px) scale(1.2);
+  }
+}
+
+.card {
+  flex: 1 1 400px;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  position: relative;
+}
+.text {
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem; // spacing below heading
+  }
+
+  p {
+    font-size: 1rem;
+    margin-bottom: 2rem; // larger space before buttons
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+
+  .btn-primary {
+    @include glass-card; // glass effect
+    padding: 0.75rem 1.5rem;
+    border: none;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: $primary-color;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+  }
+
+  .btn-secondary {
+    @include glass-card; // glass effect
+    padding: 0.75rem 1.5rem;
+    border: 1px solid white;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: rgba(255,255,255,0.1);
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      background-color: rgba(255,255,255,0.2);
+    }
+  }
+}
+
+.mock-card {
+  height: 150px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: ghostwhite;
+  font-weight: bold;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  cursor: grab;
+}
+
+.icons {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.iconWrapper {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  padding: 1rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}

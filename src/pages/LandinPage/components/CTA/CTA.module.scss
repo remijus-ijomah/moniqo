@@ -1,0 +1,110 @@
+/* CTA.module.scss */
+@import "../../../../assets/styles/mixins.scss";
+@import "../../../../assets/styles/variables.scss";
+
+.ctaSection {
+  width: 90%;
+  max-width: 1000px;
+  margin: 6rem auto;
+  text-align: center;
+  padding: 4rem 2rem;
+  position: relative;
+
+  /* Glassmorphic background */
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  transform-style: preserve-3d;
+  perspective: 1200px;
+
+  /* Floating subtle animation */
+  animation: floatCTA 6s ease-in-out infinite alternate;
+}
+
+.ctaTitle {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: #001840;
+  font-weight: bold;
+}
+
+.ctaSubtitle {
+  font-size: 1.2rem;
+  margin-bottom: 2.5rem;
+  color: #001840;
+  opacity: 0.85;
+}
+
+.ctaActions {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+
+  .btn-primary {
+    background: #0070f3;
+    color: white;
+    border: none;
+    padding: 0.85rem 2rem;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: #0070f3;
+    border: 2px solid #0070f3;
+    padding: 0.85rem 2rem;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s, color 0.3s;
+
+    &:hover {
+      background: #0070f3;
+      color: white;
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+  }
+}
+
+/* Optional floating visual in the CTA */
+.ctaVisual {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 100px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  border-radius: 50%;
+  animation: floatVisual 5s ease-in-out infinite alternate;
+  z-index: -1; /* behind content */
+}
+
+/* Keyframes for floating animations */
+@keyframes floatCTA {
+  0% { transform: translateY(0px) rotateY(0deg) rotateX(0deg); }
+  50% { transform: translateY(-8px) rotateY(3deg) rotateX(2deg); }
+  100% { transform: translateY(4px) rotateY(-3deg) rotateX(-2deg); }
+}
+
+@keyframes floatVisual {
+  0% { transform: translate(-50%, 0) rotate(0deg); }
+  50% { transform: translate(-50%, -10px) rotate(15deg); }
+  100% { transform: translate(-50%, 5px) rotate(-10deg); }
+}
